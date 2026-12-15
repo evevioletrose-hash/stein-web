@@ -1,0 +1,11 @@
+{
+  "format": "yggdrasil.bundle.lab",
+  "roots": [
+    {
+      "package": "stein.public.demo",
+      "revision": 1,
+      "sha256": "9e85ed24cb74ac42dd322300170db5428a1a636801347253411b6dc3a9ac4db9"
+    }
+  ],
+  "version": 1
+}

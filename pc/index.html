@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STEIN / PC</title></head><body>
+<p>Opening the STEIN computer. <a id="fallback" href="releases/99fb3f996454-de4b42d35724/face.html">Open runtime directly</a>.</p>
+<script>
+"use strict";
+const target = new URL("releases/99fb3f996454-de4b42d35724/face.html", location.href);
+const query = new URLSearchParams(location.search);
+if (!query.has("bundle") && !query.has("cached") && !query.has("edition") && !query.has("test"))
+  query.set("bundle", new URL("releases/99fb3f996454-de4b42d35724/default.ygg/bundle.json", location.href).href);
+target.search = query.toString();
+target.hash = location.hash;
+document.getElementById("fallback").href = target.href;
+location.replace(target.href);
+</script></body></html>

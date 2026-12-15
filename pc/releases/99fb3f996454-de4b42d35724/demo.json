@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "turn": 0,
+  "profile": "traveller",
+  "player": {
+    "name": "traveller",
+    "health": 10,
+    "room": 0
+  },
+  "rooms": [
+    {
+      "name": "The Traveller's Desk",
+      "description": "A green-screen computer hums beside a handbook. Marmalade is watching you. A garden lies east.",
+      "exits": [
+        {
+          "direction": "east",
+          "destination": 1
+        }
+      ]
+    },
+    {
+      "name": "The Garden",
+      "description": "A little garden waiting for you to invent something.",
+      "exits": [
+        {
+          "direction": "west",
+          "destination": 0
+        }
+      ]
+    }
+  ],
+  "things": [
+    {
+      "keyword": "handbook",
+      "name": "A little handbook",
+      "description": "A book of instructions.",
+      "room": 0,
+      "carried": false,
+      "knowledge": [
+        {
+          "topic": "welcome",
+          "text": "Type help to discover commands. Try east, west, pet marmalade, and /dig north My Room."
+        }
+      ]
+    },
+    {
+      "keyword": "marmalade",
+      "name": "An orange cat",
+      "description": "An orange cat with strong opinions.",
+      "room": 0,
+      "carried": false,
+      "components": {
+        "actor": true
+      },
+      "axes": [
+        {
+          "name": "affection",
+          "minimum": 0,
+          "maximum": 100,
+          "value": 50
+        },
+        {
+          "name": "annoyance",
+          "minimum": 0,
+          "maximum": 100,
+          "value": 0
+        },
+        {
+          "name": "hunger",
+          "minimum": 0,
+          "maximum": 100,
+          "value": 30
+        }
+      ],
+      "knowledge": [
+        {
+          "topic": "purr",
+          "text": "Prrrrrrrr."
+        },
+        {
+          "topic": "warning",
+          "text": "Mrrrrow?"
+        },
+        {
+          "topic": "hiss",
+          "text": "HSSSSS!"
+        },
+        {
+          "topic": "fed",
+          "text": "Marmalade devours the offering."
+        },
+        {
+          "topic": "greeting",
+          "text": "Mrrp."
+        }
+      ],
+      "verbs": [
+        {
+          "name": "pet",
+          "effects": [
+            {
+              "axis": "affection",
+              "delta": 5
+            },
+            {
+              "axis": "annoyance",
+              "delta": 10
+            }
+          ],
+          "reply": "purr",
+          "rules": [
+            {
+              "axis": "annoyance",
+              "comparison": ">=",
+              "threshold": 40,
+              "action": "say",
+              "target": "warning"
+            },
+            {
+              "axis": "annoyance",
+              "comparison": ">=",
+              "threshold": 70,
+              "action": "say",
+              "target": "hiss"
+            }
+          ]
+        },
+        {
+          "name": "soothe",
+          "effects": [
+            {
+              "axis": "annoyance",
+              "delta": -25
+            }
+          ],
+          "reply": "purr"
+        },
+        {
+          "name": "feed",
+          "effects": [
+            {
+              "axis": "hunger",
+              "delta": -20
+            },
+            {
+              "axis": "affection",
+              "delta": 10
+            }
+          ],
+          "reply": "fed"
+        },
+        {
+          "name": "greet",
+          "reply": "greeting",
+          "rules": [
+            {
+              "axis": "annoyance",
+              "comparison": ">=",
+              "threshold": 70,
+              "action": "say",
+              "target": "hiss"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

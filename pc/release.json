@@ -1,0 +1,13 @@
+{
+  "default": {
+    "package": "stein.public.demo",
+    "revision": 1,
+    "sha256": "9e85ed24cb74ac42dd322300170db5428a1a636801347253411b6dc3a9ac4db9"
+  },
+  "entry": "releases/99fb3f996454-de4b42d35724/face.html",
+  "format": "stein.web.release",
+  "native": "99fb3f996454a73c1a692844aedd01f78d3ff116",
+  "release": "99fb3f996454-de4b42d35724",
+  "runtime_receipt_sha256": "de4b42d3572495e3e91d08d60ca5f7d8683a6896b78dc5cba44d0859ca28f706",
+  "version": 1
+}

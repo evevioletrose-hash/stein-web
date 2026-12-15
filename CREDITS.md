@@ -19,3 +19,23 @@ This notice does not license the STEIN engine, separate FACE artwork, consumer w
 To VileR, for the care and scholarship behind the Oldschool PC Font Pack. Thank you for preserving these little alphabets, making them available to people who want to build new things with them, and inspiring the visual language of our computer.
 
 STEIN is a recreational computer by Lanae, created by Violet Rose.
+
+## Odin
+
+STEIN is written in Odin.
+
+With thanks to Ginger Bill and the Odin contributors
+for a wonderfully expressive systems programming language.
+
+https://odin-lang.org/
+
+Copyright (c) 2016-2025 Ginger Bill.
+Licence: zlib. See licenses/Odin.txt.
+
+## FACE interface artwork
+
+The 23 installed FACE interface glyphs are original
+artwork created by Violet Rose.
+
+They are distinct from the adapted TERMINUS Core
+alphabet and its CC BY-SA 4.0 licence.
