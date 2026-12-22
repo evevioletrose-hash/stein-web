@@ -1,0 +1,54 @@
+{
+  "assets": [
+    {
+      "id": "computer",
+      "members": {
+        "document": "computer.json"
+      },
+      "schema": "stein.computer/1",
+      "type": "stein.computer"
+    },
+    {
+      "id": "home",
+      "members": {
+        "document": "world.json"
+      },
+      "schema": "stein.atlas.world/1",
+      "type": "stein.atlas.world"
+    },
+    {
+      "id": "theme",
+      "members": {
+        "body": "palette.json"
+      },
+      "schema": "art.palette/1",
+      "type": "art.palette"
+    }
+  ],
+  "dependencies": {},
+  "format": "yggdrasil.package.lab",
+  "id": "stein.public.demo",
+  "imports": [],
+  "members": [
+    {
+      "bytes": 246,
+      "class": "document",
+      "path": "computer.json",
+      "sha256": "025cde85ed174a8d3cf5dea73f11f666c8ddfb1536bc11cbb707fb4638869120"
+    },
+    {
+      "bytes": 3760,
+      "class": "document",
+      "path": "world.json",
+      "sha256": "60d00e911dbb308c6ec89e768e6356a5c174603d4aa01fb8619cd3a6703df07f"
+    },
+    {
+      "bytes": 976,
+      "class": "document",
+      "path": "palette.json",
+      "sha256": "9336cc61f9c43162f6099c14cb99201a049809c5f96e709ac260eb03a45fb1cd"
+    }
+  ],
+  "revision": 1,
+  "version": 2
+}

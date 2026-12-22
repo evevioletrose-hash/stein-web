@@ -1,0 +1,52 @@
+{
+  "colours": [
+    {
+      "former_labels": [],
+      "label": "Background",
+      "rgba": [
+        0.08627450980392157,
+        0.043137254901960784,
+        0.08235294117647059,
+        1
+      ],
+      "swatch_id": "background"
+    },
+    {
+      "former_labels": [],
+      "label": "Panel",
+      "rgba": [
+        0.20784313725490197,
+        0.09019607843137255,
+        0.1607843137254902,
+        1
+      ],
+      "swatch_id": "panel"
+    },
+    {
+      "former_labels": [],
+      "label": "Accent",
+      "rgba": [
+        0.9490196078431372,
+        0.41568627450980394,
+        0.6196078431372549,
+        1
+      ],
+      "swatch_id": "accent"
+    },
+    {
+      "former_labels": [],
+      "label": "Text",
+      "rgba": [
+        0.9411764705882353,
+        0.8117647058823529,
+        0.7294117647058823,
+        1
+      ],
+      "swatch_id": "text"
+    }
+  ],
+  "format": "pasdunet.palette.lab",
+  "id": "boot",
+  "label": "Distant violet",
+  "version": 1
+}

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STEIN / Traveller's Computer</title>
+<style>
+:root{color-scheme:dark;background:#0c1511;color:#c9ded0;font:15px/1.5 ui-monospace,Consolas,monospace}*{box-sizing:border-box}body{margin:0;padding:12px;display:flex;flex-direction:column;height:100dvh;gap:8px}header{color:#9fdac5;display:flex;justify-content:space-between;flex-wrap:wrap;font-weight:bold}small{color:#a4b5aa;font:12px/1.4 system-ui,sans-serif}#screen{flex:1;min-height:0;overflow:auto;border:1px solid #38554a;background:#101e18;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(12px,2.4vw,16px)}.title,.success{color:#9fdac5}.object{color:#f3c57b}.exit{color:#9bd49b}.muted,.narration{color:#9dab9f}.error{color:#ffa39b}.prompt,.input{color:#d9a6d9}form,.tools,#choices{display:flex;gap:6px;flex-wrap:wrap;align-items:center}input,button{font:inherit;color:inherit;background:#1c3027;border:1px solid #456658;border-radius:4px;padding:7px}button{cursor:pointer}button:disabled,input:disabled{opacity:.5;cursor:default}input{flex:1;min-width:70px}button:focus-visible,input:focus-visible{outline:2px solid #d9a6d9}#choices{max-height:120px;overflow:auto}#choices:empty{display:none}#status{min-height:1.3em}button{font-size:12px}
+</style></head><body>
+<header><span>STEIN / CRAWLER</span><small><a href="face.html" style="color:inherit">Open graphical FACE</a> · WEB0 semantic client</small></header>
+<small>Real Odin WebAssembly. Your world stays in this browser until you download it. No account or server storage yet.</small>
+<div id="screen" role="log" aria-label="Crawler transcript" tabindex="0"></div>
+<div id="choices" aria-label="Command suggestions"></div>
+<form id="command"><label for="draft">crawler&gt;</label><input id="draft" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="4096" disabled><button id="send" disabled>Send</button><button id="complete" type="button" disabled>Tab</button></form>
+<div class="tools"><button id="help" disabled>Help</button><button id="resume" disabled>Return to Crawler</button><button id="save" disabled>Download world</button><button id="open" disabled>Open world</button><button id="reset" disabled>New demo</button><input id="file" type="file" accept=".json,application/json" hidden></div>
+<small id="status" role="status">Booting Odin…</small>
+<script src="odin.js"></script><script src="host.js"></script>
+</body></html>

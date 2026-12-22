@@ -1,0 +1,14 @@
+{
+  "format": "stein.computer",
+  "palette": "theme",
+  "roles": [
+    "boot/background",
+    "boot/panel",
+    "boot/accent",
+    "boot/text"
+  ],
+  "startup": "crawler",
+  "title": "STEIN / PUBLIC COMPUTER",
+  "version": 1,
+  "world": "home"
+}

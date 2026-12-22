@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STEIN / TERMINUS</title>
+<style>
+:root{color-scheme:dark;background:#0c1311;color:#a5d3be;font:13px system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden}.screen{flex:1;min-height:0;min-width:0;display:grid;place-items:center;background:#0c1311}canvas{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;outline:none;min-width:0;min-height:0;cursor:text}canvas:focus-visible{outline:1px solid #8fd7c4;outline-offset:-1px}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:6px;background:#182820;border-top:1px solid #31483e}button,a{font:inherit;background:#20372d;border:1px solid #4a6658;color:inherit;padding:5px 8px;border-radius:3px;text-decoration:none;cursor:pointer}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{outline:2px solid #d39fd4}#status{flex:1;min-width:120px;font-size:11px;color:#a9bbb0}#status.error{color:#f48e7e}.keys{display:flex;gap:4px}#file[hidden]{display:none}
+
+:root{--edition-bg:#0c1311}body[data-edition] .screen{background:var(--edition-bg)}.bar [hidden]{display:none!important}#tools{display:flex;flex-wrap:wrap;gap:4px;align-items:center}body[data-edition] .bar{background:var(--edition-bg);border-color:#493640}body[data-edition] #status:not(.error){font-size:11px} #bundle-details{width:100%;max-height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:11px monospace;margin:0;padding:6px;border:1px solid #4a6658}select{font:inherit;color:inherit;background:#20372d;border:1px solid #4a6658;padding:5px}body[data-edition] #lab-link{display:none}
+
+/* Host-only sheets overlay the fixed canvas. Nothing changes its geometry. */
+.screen{position:absolute;inset:0}body{position:relative}#host-panel{position:absolute;z-index:2;top:clamp(12px,7vh,58px);left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 24px));max-height:calc(100% - 100px);overflow:auto;background:#182820;border:1px solid #8fd7c4;padding:12px;box-shadow:0 0 0 100vmax #0008}#host-panel header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}#host-panel h3{font-size:13px;font-weight:600;margin:10px 0 6px}#host-panel p{font-size:12px;color:#a9bbb0}#host-panel [data-panel]>button,#host-panel select{margin:3px}#host-panel [hidden],#host-panel[hidden]{display:none!important}#tools{display:block}#status{position:absolute;z-index:3;bottom:6px;left:12px;right:12px;pointer-events:auto;user-select:text;background:#182820;padding:4px 8px;overflow-wrap:anywhere;display:none}body[data-witness] #status,body[data-tools] #status,#status.error,body[data-starting] #status{display:block}
+
+/* Host input dock, separate from the exact TERMINUS raster. */
+canvas{touch-action:none}
+#mobile-input[hidden],#mobile-draft[hidden],#mobile-extra[hidden],#mobile-input button[hidden]{display:none!important}
+body[data-input-dock] .screen{position:relative;inset:auto;flex:1}
+body[data-draft-crop] .screen{overflow:hidden}
+body[data-draft-crop] canvas{position:absolute;inset:auto 0 0;width:100%;height:auto}
+#mobile-input{flex:none;display:flex;flex-direction:column;gap:4px;padding:6px 6px max(6px,env(safe-area-inset-bottom));background:var(--edition-bg);border-top:1px solid #4a6658}
+#mobile-actions,#mobile-extra{display:flex;gap:4px}
+#mobile-input button{flex:1;min-width:0;min-height:44px;padding:3px 2px;font:600 12px/1.1 ui-monospace,monospace;white-space:normal;border-radius:2px;border-color:#4a6658 #345145 #22382e;background:#20372d;box-shadow:inset 0 1px #577568,inset 0 -3px #16291f;touch-action:manipulation}
+#mobile-input button:active:not(:disabled){background:#182820;box-shadow:inset 0 2px #102019}
+#mobile-input button[data-action="send"],#mobile-input button[data-action="accept"]{border-color:#8fd7c4;color:#d3efe4}
+#mobile-input button[data-action="more"][aria-expanded="true"]{background:#31483e}
+#mobile-input button:disabled{opacity:.42}
+@media(max-width:300px){#mobile-input button{font-size:11px;padding:2px 0}}
+#mobile-draft{width:100%;min-height:44px;font:16px ui-monospace,monospace;color:inherit;background:#0c1311;border:1px solid #4a6658;border-radius:2px;padding:8px}
+body[data-input-dock] #status{bottom: auto;top:6px;pointer-events:none}
+body[data-input-dock] #host-panel{max-height:calc(100% - 24px)}
+</style></head><body data-starting>
+<div class="screen"><canvas id="face" width="1088" height="760" tabindex="0" aria-label="STEIN graphical terminal. Click to focus; type commands, Tab completes, Enter submits, F1 help, F4 automatic completion."></canvas></div>
+<div id="mobile-input" hidden aria-label="Touch keyboard controls">
+<input id="mobile-draft" type="text" hidden maxlength="4096" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" enterkeyhint="send" aria-label="Crawler command">
+<div id="mobile-actions" role="group" aria-label="FACE actions"><button data-dock-slot type="button" disabled>Type</button><button data-dock-slot type="button" disabled>Complete</button><button data-dock-slot type="button" disabled>Send</button><button data-dock-slot type="button" disabled>Clear</button><button data-dock-slot type="button" disabled>More</button></div>
+<div id="mobile-extra" role="group" aria-label="Additional FACE actions" hidden><button data-dock-slot type="button" hidden></button><button data-dock-slot type="button" hidden></button><button data-dock-slot type="button" hidden></button><button data-dock-slot type="button" hidden></button><button data-dock-slot type="button" hidden></button></div>
+</div>
+<section id="host-panel" hidden aria-label="STEIN tools" role="dialog" aria-modal="true">
+<header><strong id="panel-title">STEIN tools</strong><button id="panel-close">Close / Esc</button></header>
+<div id="tools">
+<div data-panel="1" hidden><button id="resume" disabled>Return to Crawler</button><button id="save" disabled>Download world</button><button id="open" disabled>Open world</button><button id="reset" disabled>Restart world</button></div>
+<div data-panel="2" hidden><h3>Resident library</h3><button id="bundle-fetch" disabled>Mount URL</button><select id="bundle-shelf" aria-label="Resident bundles"><option value="">Resident bundles</option></select><button id="bundle-inspect" disabled>Inspect</button><button id="bundle-boot" disabled>Boot</button><button id="bundle-drop" disabled>Unmount</button><button id="cache-remember" disabled>Remember</button><pre id="bundle-details" hidden></pre><h3>Remembered library</h3><select id="cache-shelf" aria-label="Remembered releases"><option value="">Remembered releases</option></select><button id="cache-mount" disabled>Mount remembered</button><button id="cache-forget" disabled>Forget</button><button id="cache-link" disabled>Offline address</button></div>
+<div data-panel="3" hidden><button id="personal-save" disabled>Save personal</button><button id="personal-load" disabled>Restore personal</button><button id="personal-download" disabled>Export personal</button><button id="personal-open" disabled>Import personal</button><p>Personal checkpoints require an authored computer. They belong to its exact release pin.</p></div>
+<div data-panel="4" hidden><button id="focus">Keyboard</button><button data-key="257">Tab</button><button data-key="256">Enter</button><button data-key="269">F1</button><button data-key="258">Esc</button><p>F2 opens FACE tools. Arrow keys select a category; Enter opens it.</p></div>
+<div data-panel="5" hidden><label for="display-profile">Display profile</label><select id="display-profile"><option value="1">Classic · 1088 × 760</option><option value="2">Tall · 560 × 1008</option></select><select id="theme" hidden aria-label="Display theme"><option value="-1">TERMINUS default</option></select><a id="lab-link" href="index.html">Text client</a><p>Authored computer palettes are pinned. Session changes are temporary.</p><pre id="host-observation" style="white-space:pre-wrap;overflow-wrap:anywhere;font:11px monospace"></pre></div>
+</div>
+</section><small id="status" role="status">Booting FACE…</small><input id="file" type="file" accept=".json,application/json" hidden>
+<input id="personal-file" type="file" accept=".stw,application/octet-stream" hidden><script src="odin.js"></script><script src="face.js"></script>
+</body></html>
